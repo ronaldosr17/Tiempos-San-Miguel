@@ -175,6 +175,39 @@ Object.assign(App, {
     }
   },
 
+  setPrintSize(width){
+    const supported = [100, 80, 58];
+    const selected = Number(width);
+    if(!supported.includes(selected)) return;
+
+    this.printWidth = selected;
+    const label = document.getElementById('printSizeLabel');
+    if(label) label.textContent = selected + 'mm';
+
+    document.querySelectorAll('.print-size-btn').forEach(button=>{
+      const active = Number(button.dataset.printWidth) === selected;
+      button.classList.toggle('active', active);
+      button.setAttribute('aria-pressed', String(active));
+    });
+
+    let style = document.getElementById('dynamicPrintSize');
+    if(!style){
+      style = document.createElement('style');
+      style.id = 'dynamicPrintSize';
+      document.head.appendChild(style);
+    }
+    style.textContent = `@media print {
+      @page { size: ${selected}mm auto; margin: 0; }
+      html, body { width: ${selected}mm !important; }
+      #printArea { width: ${selected}mm !important; max-width: ${selected}mm !important; }
+    }`;
+  },
+
+  printReceipt(){
+    this.setPrintSize(this.printWidth || 100);
+    window.print();
+  },
+
   showReceiptById(id){
     const t = this.tickets.find(x=>x.id===id);
     if(!t){ alert('No se encontró el tiquete.'); return; }
