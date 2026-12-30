@@ -255,3 +255,12 @@ td{padding:8px; border-bottom:1px solid var(--navy-line);}
 .temporary-limit-form input,.temporary-limit-form select{width:100%;}
 .temporary-limit-form button{justify-self:start;}
 @media(max-width:650px){.temporary-limit-form{grid-template-columns:minmax(0,1fr);}}
+
+
+/* Selector de ancho para comprobantes térmicos */
+.receipt-toolbar{padding:16px 16px 10px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;}
+.receipt-toolbar h3{margin:0;}
+.print-size-options{display:flex;gap:6px;flex-wrap:wrap;}
+.print-size-btn{min-width:54px;padding:6px 9px;}
+.print-size-btn.active{background:var(--gold);border-color:var(--gold);color:#241a05;font-weight:700;}
+@media(max-width:480px){.receipt-toolbar{align-items:flex-start;flex-direction:column;}}
