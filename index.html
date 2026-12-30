@@ -384,13 +384,20 @@
     </div>
     <div>
       <div class="panel" style="padding:0; overflow:hidden;">
-        <h3 style="padding:16px 16px 0;">Vista de impresión · 100mm</h3>
+        <div class="receipt-toolbar">
+          <h3>Vista de impresión · <span id="printSizeLabel">100mm</span></h3>
+          <div class="print-size-options" role="group" aria-label="Tamaño del papel de impresión">
+            <button type="button" class="btn-small print-size-btn active" data-print-width="100" aria-pressed="true" onclick="App.setPrintSize(100)">100 mm</button>
+            <button type="button" class="btn-small print-size-btn" data-print-width="80" aria-pressed="false" onclick="App.setPrintSize(80)">80 mm</button>
+            <button type="button" class="btn-small print-size-btn" data-print-width="58" aria-pressed="false" onclick="App.setPrintSize(58)">58 mm</button>
+          </div>
+        </div>
         <div id="printArea" class="receipt-wrap">
           <div class="center big">TIEMPOS SAN MIGUEL</div>
           <div class="center">Seleccioná un tiquete para verlo aquí</div>
         </div>
         <div style="padding:14px 16px; display:flex; gap:8px;">
-          <button class="btn-small gold" style="flex:1;" onclick="window.print()">Imprimir tiquete</button>
+          <button class="btn-small gold" style="flex:1;" onclick="App.printReceipt()">Imprimir tiquete</button>
         </div>
       </div>
     </div>
